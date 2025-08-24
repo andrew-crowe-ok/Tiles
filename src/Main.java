@@ -18,6 +18,7 @@ public class Main {
      * @param args
      */
     public static void main(String[] args) {
-        int x = 0;
+        Board testBoard = new Board();
+        testBoard.play();
     }
 }

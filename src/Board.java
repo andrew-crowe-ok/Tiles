@@ -1,15 +1,24 @@
 import java.util.Random;
 
 public class Board {
-    private Random r = new Random();
-    private int r1 = r.nextInt();
-    private int r2 = r.nextInt();
-    private int r3 = r.nextInt();
     private Tile[][] gameBoard = new Tile[4][5];
 
-    private void generateGameBoard() {
-
+    public void play()  {
+        generateGameBoard();
     }
 
+    private void generateGameBoard() {
+        int n = 20;
+
+        for (int i = 0; i < n; ++i) {
+            System.out.print(generateRandom());
+            System.out.print("\n");
+        }
+    }
+
+    private int generateRandom() {
+        Random r = new Random();
+        return r.nextInt(5);
+    }
 
 }
