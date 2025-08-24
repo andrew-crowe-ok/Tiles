@@ -1,12 +1,14 @@
 public class Tile {
     private final String[] SHAPES =
-            {"CIRCLE", "SQUARE", "TRIANGLE", "DIAMOND", "STAR"};
+            {"CIRCLE", "SQUARE", "TRIANGLE", "DIAMOND", "STAR",
+                    "HEXAGON","OVAL","CROSS","LINE","ARROW"};
     private final String[] COLORS =
-            {"RED", "BLUE", "YELLOW", "BLACK", "GREEN"};
-    private final int[] NUMBERS = {1,2,3,4,5};
+            {"RED", "BLUE", "YELLOW", "BLACK", "GREEN","PURPLE",
+                    "WHITE","ORANGE","SILVER","PINK"};
+    private final int[] NUMBERS = {0,1,2,3,4,5,6,7,8,9};
 
-    private String shape = "";
-    private String color = "";
+    private String shape = null;
+    private String color = null;
     private int number = -1;
 
     public void setShape(int i) {

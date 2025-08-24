@@ -1,5 +1,4 @@
 import java.util.Collections;
-import java.util.Objects;
 import java.util.Random;
 import java.util.ArrayList;
 
@@ -7,8 +6,8 @@ import java.util.ArrayList;
  * 20 tile board
  */
 public class Board {
-    private final int ROWS = 4;
-    private final int COLS = 5;
+    private final int ROWS = 6;
+    private final int COLS = 4;
     private final int ELEMENT_CATEGORIES = 3;
     private final Tile[][] gameBoard = new Tile[ROWS][COLS];
 
@@ -18,7 +17,14 @@ public class Board {
     }
 
     private void generateGameBoard() {
-        ArrayList<Integer> tileElements = generateTileElements(ROWS*COLS);
+        for (int i = 0; i < (ROWS); ++i) {
+            for (int j = 0; j < COLS; ++j) {
+                gameBoard[i][j] = new Tile();
+            }
+        }
+
+        ArrayList<Integer> tileElements =
+                generateTileElements((ROWS*COLS)/3);
         int n = 0;
 
         while (n < ELEMENT_CATEGORIES) {
@@ -35,21 +41,29 @@ public class Board {
         }
         return randoms;
     }
+
     private int generateRandom() {
         Random r = new Random();
-        return r.nextInt(5);
+        return r.nextInt(10);
     }
+
     private void applyTileElements(ArrayList<Integer> tileElements) {
-        Collections.shuffle(tileElements);
+        ArrayList<Integer> initialTileElements = new ArrayList<>(tileElements);
         int n = 0;
 
+        while (n < 2) {
+            tileElements.addAll(initialTileElements);
+            ++n;
+        }
+        Collections.shuffle(tileElements);
+
+        n = 0;
         for (int i = 0; i < ROWS; ++i) {
             for (int j = 0; j < COLS; ++j) {
-                System.out.print(" " + n);
-                if (Objects.equals(gameBoard[i][j].getShape(), "")) {
+                if (gameBoard[i][j].getShape() == null) {
                     gameBoard[i][j].setShape(tileElements.get(n));
                 }
-                else if (Objects.equals(gameBoard[i][j].getColor(), "")) {
+                else if (gameBoard[i][j].getColor() == null) {
                     gameBoard[i][j].setColor(tileElements.get(n));
                 }
                 else if (gameBoard[i][j].getNumber() == -1) {
@@ -72,8 +86,9 @@ public class Board {
                 System.out.print(color);
                 System.out.print(" ");
                 System.out.print(number);
-                System.out.print("\n");
+                System.out.print(" ____ ");
             }
+            System.out.print("\n");
         }
     }
 }
