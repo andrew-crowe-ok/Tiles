@@ -7,13 +7,12 @@ import java.util.ArrayList;
 public class Board {
     private final int ROWS = 5;
     private final int COLS = 4;
-    private final int ELEMENT_CATEGORIES = 3;
-    private final int UNIQUE_ELEMENTS = 10;
-    private final int MAX_DUPLICATE_ELEMENTS = 4;
     private final Tile[][] gameBoard = new Tile[ROWS][COLS];
 
     // Creates board layout and matching elements
     public void generateGameBoard() {
+        final int ELEMENT_CATEGORIES = 3;
+        final int MAX_DUPLICATE_ELEMENTS = 4;
         int n = 0;
 
         // Populates 2D Tile array with instantiated Tiles
@@ -30,24 +29,26 @@ public class Board {
 
         // Duplicates initial set of tile elements to ensure an
         // even number of each element - required for a winnable game
-        System.out.print("\n" + tileElements + "\n");
+        // System.out.print("\n" + tileElements + "\n");
         while (n < (MAX_DUPLICATE_ELEMENTS - 1)) {
             tileElements.addAll(initialTileElements);
             ++n;
         }
 
         // Applies all elements to tile objects in gameBoard
-        System.out.print("\n" + tileElements + "\n");
+        // System.out.print("\n" + tileElements + "\n");
         n = 0;
         while (n < ELEMENT_CATEGORIES) {
             applyTileElements(tileElements);
             ++n;
         }
-        System.out.print("\n" + tileElements + "\n\n");
+        // System.out.print("\n" + tileElements + "\n\n");
     }
 
     // Displays board layout and elements
     public void printBoard() {
+        System.out.print("\n");
+
         for (int i = 0; i < ROWS; ++i) {
             for (int j = 0; j < COLS; ++j) {
                 String shape = gameBoard[i][j].getShape();
@@ -66,6 +67,7 @@ public class Board {
     }
 
     private ArrayList<Integer> generateTileElements(int n) {
+        final int UNIQUE_ELEMENTS = 10;
         ArrayList<Integer> randoms = new ArrayList<>();
         ArrayList<Integer> elements = new ArrayList<>();
 
