@@ -1,3 +1,5 @@
+// Three categories of elements that can appear on a tile
+// Ten elements per category
 public class Tile {
     private final String[] SHAPES =
             {"CIRCLE", "SQUARE", "TRIANGLE", "DIAMOND", "STAR",

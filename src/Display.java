@@ -111,7 +111,7 @@ public class Display extends Application {
         gp.setHgap(10);
         gp.setAlignment(Pos.CENTER);
 
-        StackPane[][] stackPanes = new StackPane[rows-1][cols-1];
+        StackPane[][] sp = new StackPane[rows-1][cols-1];
 
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
@@ -119,14 +119,14 @@ public class Display extends Application {
                 int n = row * cols + col;
 
                 Label label = new Label(n + "");
-                Rectangle square1 =
+                Rectangle tile =
                         new Rectangle(80,80);
-                stackPanes[row][col] = new StackPane(square1);
+                sp[row][col] = new StackPane(tile);
 
-                stackPanes[row][col].setOnMouseClicked(event ->
+                sp[row][col].setOnMouseClicked(event ->
                         System.out.println("clicked " + label.getText()));
 
-                gp.add(stackPanes[row][col], col, row);
+                gp.add(sp[row][col], col, row);
             }
         }
 

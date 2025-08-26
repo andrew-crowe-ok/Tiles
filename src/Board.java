@@ -24,7 +24,7 @@ public class Board {
 
         // Determines which tile elements will be present on board
         ArrayList<Integer> tileElements =
-                generateTileElements((ROWS * COLS) / MAX_DUPLICATE_ELEMENTS);
+            generateTileElements((ROWS * COLS) / MAX_DUPLICATE_ELEMENTS);
         ArrayList<Integer> initialTileElements = new ArrayList<>(tileElements);
 
         // Duplicates initial set of tile elements to ensure an
