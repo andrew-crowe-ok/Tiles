@@ -1,6 +1,7 @@
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -8,6 +9,10 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+
+import javax.swing.text.AttributeSet;
+import javax.swing.text.Style;
+import java.util.ArrayList;
 
 public class Display extends Application {
     public static void main(String[] args) { launch(args); }
@@ -30,7 +35,7 @@ public class Display extends Application {
             for (int col = 0; col < cols; col++) {
 
                 Label number = new Label("NUMBER");
-                number.setTextFill(Color.WHITE);
+                number.setTextFill(Color.RED);
                 Label shape = new Label("SHAPE");
                 shape.setTextFill(Color.RED);
                 Rectangle squareL =
@@ -51,12 +56,37 @@ public class Display extends Application {
         primaryStage.show();
     }
 
+    ArrayList<Node> tileComparison = new ArrayList<>();
+
     public void readTile(Rectangle rectangle, Label number, Label shape) {
         if (rectangle.getFill() == Color.BLUE) {
             rectangle.setFill(Color.WHITE);
             System.out.print("\nTile was blue");
+
+            rectangle.setStroke(Color.BLACK); // visual for selected tile
+            tileComparison.add(rectangle);
+            if (tileComparison.size() == 2) {
+                // call method to compare tiles and execute game logic
+            }
         } else {
             System.out.print("\nnow Tile is white");
         }
     }
+
+    /*
+    private void someMethod() {
+
+        compare all elements in ArrayList.get(0) and ArrayList.get(1)
+
+        if elements match
+            remove elements
+            update score
+        else
+            break combo
+
+        remove stroke border from ArrayList(0)
+        ArrayList.remove(0)
+
+    }
+     */
 }
