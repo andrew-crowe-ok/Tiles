@@ -4,7 +4,7 @@ public class Tile {
                     "HEXAGON","OVAL","CROSS","LINE","ARROW"};
     private final String[] COLORS =
             {"RED", "BLUE", "YELLOW", "BLACK", "GREEN","PURPLE",
-                    "WHITE","ORANGE","SILVER","PINK"};
+                    "GRAY","ORANGE","SILVER","PINK"};
     private final int[] NUMBERS = {0,1,2,3,4,5,6,7,8,9};
 
     private String shape = null;

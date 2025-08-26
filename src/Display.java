@@ -68,7 +68,7 @@ public class Display extends Application {
         GridPane.setConstraints(gp,3,4);
         primaryStage.centerOnScreen();
 
-        Rectangle square1 =
+        Rectangle squareL =
                 new Rectangle(40,40,Color.GREEN);
         Circle circle =
                 new Circle(20);
@@ -81,7 +81,7 @@ public class Display extends Application {
         Rectangle square5 =
                 new Rectangle(40,40,Color.BROWN);
 
-        StackPane sp1 = new StackPane(square1);
+        StackPane sp1 = new StackPane(squareL);
         StackPane cir1 = new StackPane(circle);
         StackPane sp2 = new StackPane(square2);
         StackPane sp3 = new StackPane(square3);
@@ -111,17 +111,21 @@ public class Display extends Application {
         gp.setHgap(10);
         gp.setAlignment(Pos.CENTER);
 
-        StackPane[][] stackPanes = new StackPane[rows-1][cols-1];
+        StackPane[][] stackPanes = new StackPane[rows][cols];
 
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
 
                 int n = row * cols + col;
 
-                Label label = new Label(n + "");
-                Rectangle square1 =
-                        new Rectangle(80,80);
-                stackPanes[row][col] = new StackPane(square1);
+                Label label = new Label("NUMBER");
+                Rectangle squareL =
+                        new Rectangle(100,100,Color.BLUE);
+                Rectangle squareM =
+                        new Rectangle(65,65,Color.RED);
+                Circle circleS =
+                        new Circle(15,Color.BLACK);
+                stackPanes[row][col] = new StackPane(squareL,squareM,circleS);
 
                 stackPanes[row][col].setOnMouseClicked(event ->
                         System.out.println("clicked " + label.getText()));
