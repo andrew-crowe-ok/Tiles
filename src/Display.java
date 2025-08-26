@@ -2,18 +2,13 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-
-import java.awt.*;
-import java.awt.image.ImageObserver;
-import java.awt.image.ImageProducer;
-import java.util.Stack;
 
 public class Display extends Application {
     public static void main(String[] args) { launch(args); }
@@ -118,17 +113,25 @@ public class Display extends Application {
 
                 int n = row * cols + col;
 
-                Label label = new Label("NUMBER");
+                Label number = new Label("NUMBER");
+                Label shape = new Label("SHAPE");
                 Rectangle squareL =
                         new Rectangle(100,100,Color.BLUE);
+                /*
                 Rectangle squareM =
                         new Rectangle(65,65,Color.RED);
                 Circle circleS =
                         new Circle(15,Color.BLACK);
-                stackPanes[row][col] = new StackPane(squareL,squareM,circleS);
+                 */
+
+                stackPanes[row][col] = new StackPane(squareL,number,shape);
+                StackPane.setAlignment(number, Pos.BOTTOM_CENTER);
+                StackPane.setAlignment(shape, Pos.TOP_CENTER);
+
+
 
                 stackPanes[row][col].setOnMouseClicked(event ->
-                        System.out.println("clicked " + label.getText()));
+                        System.out.println("clicked " + number.getText()));
 
                 gp.add(stackPanes[row][col], col, row);
             }
