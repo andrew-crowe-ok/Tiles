@@ -2,18 +2,12 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
-import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-
-import java.awt.*;
-import java.awt.image.ImageObserver;
-import java.awt.image.ImageProducer;
-import java.util.Stack;
 
 public class Display extends Application {
     public static void main(String[] args) { launch(args); }
@@ -68,7 +62,7 @@ public class Display extends Application {
         GridPane.setConstraints(gp,3,4);
         primaryStage.centerOnScreen();
 
-        Rectangle square1 =
+        Rectangle squareL =
                 new Rectangle(40,40,Color.GREEN);
         Circle circle =
                 new Circle(20);
@@ -81,7 +75,7 @@ public class Display extends Application {
         Rectangle square5 =
                 new Rectangle(40,40,Color.BROWN);
 
-        StackPane sp1 = new StackPane(square1);
+        StackPane sp1 = new StackPane(squareL);
         StackPane cir1 = new StackPane(circle);
         StackPane sp2 = new StackPane(square2);
         StackPane sp3 = new StackPane(square3);
@@ -111,22 +105,29 @@ public class Display extends Application {
         gp.setHgap(10);
         gp.setAlignment(Pos.CENTER);
 
-        StackPane[][] sp = new StackPane[rows-1][cols-1];
+        StackPane[][] stackPanes = new StackPane[rows][cols];
 
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
 
                 int n = row * cols + col;
 
-                Label label = new Label(n + "");
-                Rectangle tile =
-                        new Rectangle(80,80);
-                sp[row][col] = new StackPane(tile);
+                Label number = new Label("NUMBER");
+                number.setTextFill(Color.WHITE);
+                Label shape = new Label("SHAPE");
+                shape.setTextFill(Color.RED);
+                shape.setStyle("-fx-font-weight: bold;");
+                Rectangle squareL =
+                        new Rectangle(100,100,Color.BLUE);
 
-                sp[row][col].setOnMouseClicked(event ->
-                        System.out.println("clicked " + label.getText()));
+                stackPanes[row][col] = new StackPane(squareL,number,shape);
+                StackPane.setAlignment(number, Pos.BOTTOM_CENTER);
+                StackPane.setAlignment(shape, Pos.TOP_CENTER);
 
-                gp.add(sp[row][col], col, row);
+                stackPanes[row][col].setOnMouseClicked(event ->
+                        System.out.println("clicked " + number.getText()));
+
+                gp.add(stackPanes[row][col], col, row);
             }
         }
 
