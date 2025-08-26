@@ -123,7 +123,7 @@ public class Display extends Application {
                 Circle circleS =
                         new Circle(15,Color.BLACK);
                  */
-
+a
                 stackPanes[row][col] = new StackPane(squareL,number,shape);
                 StackPane.setAlignment(number, Pos.BOTTOM_CENTER);
                 StackPane.setAlignment(shape, Pos.TOP_CENTER);
