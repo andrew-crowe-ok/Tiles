@@ -1,17 +1,23 @@
+import javafx.scene.paint.Color;
+
 // Three categories of elements that can appear on a tile
 // Ten elements per category
 public class Tile {
     private final String[] SHAPES =
             {"CIRCLE", "SQUARE", "TRIANGLE", "DIAMOND", "STAR",
-                    "HEXAGON","OVAL","CROSS","LINE","ARROW"};
-    private final String[] COLORS =
-            {"RED", "BLUE", "YELLOW", "BLACK", "GREEN","PURPLE",
-                    "GRAY","ORANGE","SILVER","PINK"};
-    private final int[] NUMBERS = {0,1,2,3,4,5,6,7,8,9};
+            "HEXAGON","OVAL","CROSS","LINE","ARROW"};
+
+    private final Color[] COLORS =
+            {Color.CHOCOLATE, Color.BLUE, Color.YELLOW, Color.BLACK, Color.GREEN,
+            Color.PURPLE, Color.MAROON, Color.ORANGE, Color.SILVER, Color.PINK};
+
+    private final String[] NUMBERS =
+            {"ZERO","ONE","TWO","THREE","FOUR","FIVE","SIX",
+            "SEVEN","EIGHT","NINE"};
 
     private String shape = null;
-    private String color = null;
-    private int number = -1;
+    private Color color = null;
+    private String number = null;
 
     public void setShape(int i) {
         this.shape = SHAPES[i];
@@ -25,7 +31,7 @@ public class Tile {
         this.number = NUMBERS[i];
     }
 
-    public String getColor() {
+    public Color getColor() {
         return color;
     }
 
@@ -33,7 +39,7 @@ public class Tile {
         return shape;
     }
 
-    public int getNumber() {
+    public String getNumber() {
         return number;
     }
 }

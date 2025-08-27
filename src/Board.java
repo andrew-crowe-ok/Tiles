@@ -1,6 +1,4 @@
-import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Rectangle;
 
 import java.util.Collections;
 import java.util.ArrayList;
@@ -12,6 +10,10 @@ public class Board {
     private final int ROWS = 5;
     private final int COLS = 4;
     private final Tile[][] gameBoard = new Tile[ROWS][COLS];
+
+    public Tile[][] getBoard(){
+        return gameBoard;
+    }
 
     // Creates board layout and matching elements
     public void generateGameBoard() {
@@ -56,8 +58,8 @@ public class Board {
         for (int i = 0; i < ROWS; ++i) {
             for (int j = 0; j < COLS; ++j) {
                 String shape = gameBoard[i][j].getShape();
-                String color = gameBoard[i][j].getColor();
-                int number = gameBoard[i][j].getNumber();
+                Color color = gameBoard[i][j].getColor();
+                String number = gameBoard[i][j].getNumber();
 
                 System.out.print(shape);
                 System.out.print(" ");
@@ -96,7 +98,7 @@ public class Board {
                     gameBoard[i][j].setShape(tileElements.get(n));
                 } else if (gameBoard[i][j].getColor() == null) {
                     gameBoard[i][j].setColor(tileElements.get(n));
-                } else if (gameBoard[i][j].getNumber() == -1) {
+                } else if (gameBoard[i][j].getNumber() == null) {
                     gameBoard[i][j].setNumber(tileElements.get(n));
                 }
                 ++n;
