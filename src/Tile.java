@@ -1,3 +1,4 @@
+import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 
 // Three categories of elements that can appear on a tile
@@ -19,10 +20,6 @@ public class Tile {
     private Color color = null;
     private String number = null;
 
-    public void setShape(int i) {
-        this.shape = SHAPES[i];
-    }
-
     public void setColor(int i) {
         this.color = COLORS[i];
     }
@@ -31,15 +28,25 @@ public class Tile {
         this.number = NUMBERS[i];
     }
 
+    public void setShape(int i) {
+        this.shape = SHAPES[i];
+    }
+
     public Color getColor() {
         return color;
+    }
+
+    public String getNumber() {
+        return number;
     }
 
     public String getShape() {
         return shape;
     }
 
-    public String getNumber() {
-        return number;
-    }
+    public void blankTile() { this.color = Color.WHITE; }
+
+    public void removeNumber() { this.number = null; }
+
+    public void removeShape() { this.shape = null; }
 }
