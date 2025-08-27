@@ -1,4 +1,3 @@
-import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 
 // Three categories of elements that can appear on a tile
@@ -9,8 +8,9 @@ public class Tile {
             "HEXAGON","OVAL","CROSS","LINE","ARROW"};
 
     private final Color[] COLORS =
-            {Color.CHOCOLATE, Color.BLUE, Color.YELLOW, Color.BLACK, Color.GREEN,
-            Color.PURPLE, Color.MAROON, Color.ORANGE, Color.SILVER, Color.PINK};
+            {Color.FUCHSIA, Color.SKYBLUE, Color.YELLOW, Color.LIME,
+                Color.OLIVE,Color.LIGHTSALMON, Color.RED, Color.ORANGE,
+                Color.SILVER, Color.PINK};
 
     private final String[] NUMBERS =
             {"ZERO","ONE","TWO","THREE","FOUR","FIVE","SIX",
@@ -19,6 +19,7 @@ public class Tile {
     private String shape = null;
     private Color color = null;
     private String number = null;
+    public boolean removed = false;
 
     public void setColor(int i) {
         this.color = COLORS[i];
@@ -44,9 +45,24 @@ public class Tile {
         return shape;
     }
 
-    public void blankTile() { this.color = Color.WHITE; }
+    public void blankTile() {
+        this.color = Color.WHITE;
+        if (this.number == null && this.shape == null) {
+            removed = true;
+        }
+    }
 
-    public void removeNumber() { this.number = null; }
+    public void removeNumber() {
+        this.number = null;
+        if (this.color == null && this.shape == null) {
+            removed = true;
+        }
+    }
 
-    public void removeShape() { this.shape = null; }
+    public void removeShape() {
+        this.shape = null;
+        if (this.number == null && this.color == null) {
+            removed = true;
+        }
+    }
 }
