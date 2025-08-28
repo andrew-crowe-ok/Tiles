@@ -13,6 +13,9 @@ import javafx.stage.Stage;
 import java.util.ArrayList;
 import java.util.Objects;
 
+/**
+ * Main program entry point
+ */
 public class Display extends Application {
 
     Board boardGetter = new Board();
@@ -39,10 +42,21 @@ public class Display extends Application {
     String s = "Longest streak: " + longestStreak +
             "\nCurrent streak: " + streak;
 
+    /**
+     * Launches GUI
+     * @param args
+     */
     public static void main(String[] args) {
         launch(args);
     }
 
+    /**
+     * Creates GUI
+     * @param primaryStage the primary stage for this application, onto which
+     * the application scene can be set.
+     * Applications may create other stages, if needed, but they will not be
+     * primary stages.
+     */
     @Override
     public void start(Stage primaryStage) {
         int rows = 5;
@@ -116,6 +130,13 @@ public class Display extends Application {
         primaryStage.show();
     }
 
+    /**
+     * Called by getOnMouseClick event
+     * nested in for loopin start method
+     * @param rectangle contains fill color of clicked tile
+     * @param face contains text emoticon of clicked tile
+     * @param number contains text number of clicked tile
+     */
     private void readTile(Rectangle rectangle, Label face, Label number) {
         clickCount++;
         if (gameOver) { return; }
@@ -140,6 +161,12 @@ public class Display extends Application {
         }
     }
 
+    /**
+     *
+     * @param rectArr
+     * @param numArr
+     * @param faceArr
+     */
     private void compareTiles(ArrayList<Rectangle> rectArr,
                   ArrayList<Label> numArr, ArrayList<Label> faceArr) {
 
@@ -217,27 +244,47 @@ public class Display extends Application {
         gameStatus();
     }
 
+    /**
+     *
+     * @param rectangle
+     * @param face
+     * @param number
+     * @return
+     */
     private boolean nullCheck(Rectangle rectangle, Label face, Label number) {
         return rectangle.getId() == null &&
                 face.getText() == null && number.getText() == null;
     }
 
+    /**
+     *
+     * @param rectangle
+     * @param face
+     * @param number
+     * @return
+     */
     private boolean nullCheck(String rectangle, String face, String number) {
         return rectangle == null && face == null && number == null;
     }
 
+    // Debug purposes
     private void recArrToString(ArrayList<Rectangle> arrayList) {
         for (Rectangle rectangle : arrayList) {
             System.out.print(rectangle.getId() + " ");
         }
     }
 
+    // Debug purposes
     private void labelArrToString(ArrayList<Label> arrayList) {
         for (Label label : arrayList) {
             System.out.print(label.getText() + " ");
         }
     }
 
+    /**
+     * Updates/breaks streaks.
+     * @param val 0 or 1
+     */
     private void updateStreak(int val) {
 
         if (val == 0 &&
@@ -256,6 +303,11 @@ public class Display extends Application {
         infoLabel.setText(s);
     }
 
+    /**
+     * After # of clicks reaches # of tiles on board,
+     * this method is called after every click to check
+     * if the game is over.
+     */
     private void gameStatus() {
         int emptyTiles = 0;
 

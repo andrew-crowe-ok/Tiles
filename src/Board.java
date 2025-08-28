@@ -11,18 +11,25 @@ public class Board {
     private final Tile[][] gameBoard = new Tile[ROWS][COLS];
 
     /**
-     *
-     * @return Board object.
+     * @return Board object, a 2D Tile array.
      */
     public Tile[][] getBoard(){
         return gameBoard;
     }
 
+    /**
+     * @return constant that represents # of rows on gameboard
+     */
     public int getROWS() { return ROWS; }
 
+    /**
+     * @return constant that represents # of columns on gameboard
+     */
     public int getCOLS() { return COLS; }
 
-    // Creates board layout and matching elements
+    /**
+     * Creates board layout and matching elements
+     */
     public void generateGameBoard() {
         final int ELEMENT_CATEGORIES = 3;
         final int MAX_DUPLICATE_ELEMENTS = 4;
@@ -55,10 +62,11 @@ public class Board {
             applyTileElements(tileElements);
             ++n;
         }
-        // System.out.print("\n" + tileElements + "\n\n");
     }
 
-    // Displays board layout and elements
+    /**
+     * Displays text version of board layout and elements in terminal
+     */
     public void printBoard() {
         System.out.print("\n");
 

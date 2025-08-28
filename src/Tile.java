@@ -3,6 +3,7 @@ import javafx.scene.paint.Color;
 // Three categories of elements that can appear on a tile
 // Ten elements per category
 public class Tile {
+
     private final String[] FACES =
             {"(O_O)", "(X_X)", "(>_<)", "(T_T)", "(^_^)",
             "(*_*)","(?_?)","(=_=)","(Q.Q)","(+_+)"};
@@ -24,7 +25,7 @@ public class Tile {
 
     /**
      *
-     * @param i COLORS index
+     * @param i sets this tile's color to COLORS index i
      */
     public void setColor(int i) {
         this.color = COLORS[i];
@@ -32,15 +33,7 @@ public class Tile {
 
     /**
      *
-     * @param i NUMBERS index
-     */
-    public void setNumber(int i) {
-        this.number = NUMBERS[i];
-    }
-
-    /**
-     *
-     * @param i FACES index
+     * @param i sets this tile's face to FACES index i
      */
     public void setFace(int i) {
         this.face = FACES[i];
@@ -48,7 +41,15 @@ public class Tile {
 
     /**
      *
-     * @return
+     * @param i sets this tile's number to NUMBERS index i
+     */
+    public void setNumber(int i) {
+        this.number = NUMBERS[i];
+    }
+
+    /**
+     *
+     * @return returns this tile's color
      */
     public Color getColor() {
         return color;
@@ -56,17 +57,17 @@ public class Tile {
 
     /**
      *
-     * @return
+     * @return returns this tile's face
      */
-    public String getNumber() {
-        return number;
+    public String getFace() {
+        return face;
     }
 
     /**
      *
-     * @return
+     * @return returns this tile's number
      */
-    public String getFace() {
-        return face;
+    public String getNumber() {
+        return number;
     }
 }
