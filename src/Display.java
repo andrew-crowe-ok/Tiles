@@ -119,11 +119,6 @@ public class Display extends Application {
         clickCount++;
         if (gameOver) { return; }
 
-        String r = rectangle.getId();
-        String s = face.getText();
-        String num = number.getText();
-        String s2 = r + " " + s + " " + num;
-        System.out.print("\n\nREADING TILE " + s2 + "\n");
         boolean allNull = nullCheck(rectangle, number, face);
 
         if (allNull || rectangle == selection) { return; }
