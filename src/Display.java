@@ -15,16 +15,11 @@ import java.util.Objects;
 
 public class Display extends Application {
 
-    public static void main(String[] args) {
-        launch(args);
-    }
-
     Board boardGetter = new Board();
     Tile[][] gameBoard = boardGetter.getBoard();
     final int ROWS = boardGetter.getROWS();
     final int COLS = boardGetter.getCOLS();
     final int boardSize = ROWS * COLS;
-
 
     StackPane[][] stackPanes = new StackPane[ROWS][COLS];
     Rectangle[][] rectangles = new Rectangle[ROWS][COLS];
@@ -39,11 +34,14 @@ public class Display extends Application {
     private int clickCount = 0;
     private int streak = 0;
     private int longestStreak = 0;
-    private boolean noMatch = false;
     private boolean gameOver = false;
     Label infoLabel = new Label();
     String s = "Longest streak: " + longestStreak +
             "\nCurrent streak: " + streak;
+
+    public static void main(String[] args) {
+        launch(args);
+    }
 
     @Override
     public void start(Stage primaryStage) {
@@ -119,9 +117,7 @@ public class Display extends Application {
 
     private void readTile(Rectangle rectangle, Label face, Label number) {
         clickCount++;
-        if (gameOver) {
-            return;
-        }
+        if (gameOver) { return; }
 
         String r = rectangle.getId();
         String s = face.getText();
@@ -130,10 +126,7 @@ public class Display extends Application {
         System.out.print("\n\nREADING TILE " + s2 + "\n");
         boolean allNull = nullCheck(rectangle, number, face);
 
-        if (allNull || rectangle == selection) {
-            System.out.print("---------- INVALID SELECTION -----------\n");
-            return;
-        }
+        if (allNull || rectangle == selection) { return; }
 
         selection = rectangle;
 
@@ -144,14 +137,6 @@ public class Display extends Application {
         numberArray.add(number);
         faceArray.add(face);
 
-        System.out.print("RECTANGLE ARRAY CONTENTS: ");
-        recArrToString(rectangleArray);
-        System.out.print("\nFACE ARRAY CONTENTS: ");
-        labelArrToString(faceArray);
-        System.out.print("\nNUMBER ARRAY CONTENTS: ");
-        labelArrToString(numberArray);
-        System.out.print("\n" + noMatch + "\n");
-
         if (rectangleArray.size() == 2
             && !nullCheck(rectangleArray.getFirst().getId(),faceArray
                 .getFirst().getText(),numberArray.getFirst().getText())) {
@@ -161,8 +146,6 @@ public class Display extends Application {
 
     private void compareTiles(ArrayList<Rectangle> rectArr,
                   ArrayList<Label> numArr, ArrayList<Label> faceArr) {
-
-        System.out.print("COMPARING TILES\n");
 
         boolean matches = false;
 
@@ -176,7 +159,6 @@ public class Display extends Application {
         String num2 = numArr.get(1).getText();
 
         if (color1 == color2 && color1 != Color.TRANSPARENT) {
-            System.out.print("Removed " + rectArr.get(0).getId() + " and " + rectArr.get(1).getId() + "\n");
             rectArr.get(0).setFill(Color.TRANSPARENT);
             rectArr.get(0).setId(null);
             rectArr.get(1).setFill(Color.TRANSPARENT);
@@ -184,13 +166,11 @@ public class Display extends Application {
             matches = true;
         }
         if (Objects.equals(face1, face2) && face1 != null) {
-            System.out.print("Removed " + faceArr.get(0).getText() + "\n");
             faceArr.get(0).setText(null);
             faceArr.get(1).setText(null);
             matches = true;
         }
         if (Objects.equals(num1, num2) && num1 != null) {
-            System.out.print("Removed " + numArr.get(0).getText() + "\n");
             numArr.get(0).setText(null);
             numArr.get(1).setText(null);
             matches = true;
@@ -199,7 +179,6 @@ public class Display extends Application {
         if (!matches && !nullCheck(id1, face1, face2)
                 && !nullCheck(id2, face2, num2)) {
             updateStreak(0);
-            noMatch = true;
 
             rectArr.get(0).setStroke(null);
             rectArr.get(1).setStroke(Color.BLACK);
@@ -208,13 +187,8 @@ public class Display extends Application {
             numArr.removeFirst();
             faceArr.removeFirst();
 
-            System.out.print("!matches && !nullcheck\n");
-            System.out.print("--------- ALL ARRAYS CLEARED ----------\n");
-            System.out.print("Streak: " + streak + "\nLongest streak: " + longestStreak);
-            System.out.print("\n" + noMatch + "\n");
         } else if (!matches){
             updateStreak(0);
-            noMatch = true;
 
             rectArr.get(0).setStroke(null);
             rectArr.get(1).setStroke(Color.BLACK);
@@ -223,18 +197,8 @@ public class Display extends Application {
             numArr.removeFirst();
             faceArr.removeFirst();
 
-            System.out.print("!matches\n");
-            System.out.print("RECTANGLE ARRAY CONTENTS: ");
-            recArrToString(rectangleArray);
-            System.out.print("\nFACE ARRAY CONTENTS: ");
-            labelArrToString(faceArray);
-            System.out.print("\nNUMBER ARRAY CONTENTS: ");
-            labelArrToString(numberArray);
-            System.out.print("\n" + noMatch + "\n");
-            System.out.print("Streak: " + streak + "\nLongest streak: " + longestStreak);
         } else {
             updateStreak(1);
-            noMatch = false;
 
             rectArr.get(0).setStroke(null);
             rectArr.get(1).setStroke(Color.BLACK);
@@ -242,16 +206,6 @@ public class Display extends Application {
             rectArr.removeFirst();
             numArr.removeFirst();
             faceArr.removeFirst();
-
-            System.out.print("else\n");
-            System.out.print("RECTANGLE ARRAY CONTENTS: ");
-            recArrToString(rectangleArray);
-            System.out.print("\nFACE ARRAY CONTENTS: ");
-            labelArrToString(faceArray);
-            System.out.print("\nNUMBER ARRAY CONTENTS: ");
-            labelArrToString(numberArray);
-            System.out.print("\n" + noMatch + "\n");
-            System.out.print("Streak: " + streak + "\nLongest streak: " + longestStreak);
         }
 
         if (rectArr.size() == 1

@@ -9,7 +9,7 @@ public class Tile {
 
     private final Color[] COLORS =
             {Color.FUCHSIA, Color.SKYBLUE, Color.YELLOW, Color.LIME,
-                Color.OLIVE,Color.LIGHTSALMON, Color.RED, Color.ORANGE,
+                Color.OLIVE,Color.SALMON, Color.RED, Color.ORANGE,
                 Color.SLATEGRAY, Color.PINK};
 
     private final String[] NUMBERS =
