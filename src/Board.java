@@ -10,6 +10,10 @@ public class Board {
     private final int COLS = 4;
     private final Tile[][] gameBoard = new Tile[ROWS][COLS];
 
+    /**
+     *
+     * @return Board object.
+     */
     public Tile[][] getBoard(){
         return gameBoard;
     }

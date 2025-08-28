@@ -252,8 +252,7 @@ public class Display extends Application {
         }
 
         s = "Longest streak: " + longestStreak +
-                "\nCurrent streak: " + streak +
-                "\nGame status: ";
+                "\nCurrent streak: " + streak;
         infoLabel.setText(s);
     }
 

@@ -22,26 +22,50 @@ public class Tile {
     private Color color = null;
     private String number = null;
 
+    /**
+     *
+     * @param i COLORS index
+     */
     public void setColor(int i) {
         this.color = COLORS[i];
     }
 
+    /**
+     *
+     * @param i NUMBERS index
+     */
     public void setNumber(int i) {
         this.number = NUMBERS[i];
     }
 
+    /**
+     *
+     * @param i FACES index
+     */
     public void setFace(int i) {
         this.face = FACES[i];
     }
 
+    /**
+     *
+     * @return
+     */
     public Color getColor() {
         return color;
     }
 
+    /**
+     *
+     * @return
+     */
     public String getNumber() {
         return number;
     }
 
+    /**
+     *
+     * @return
+     */
     public String getFace() {
         return face;
     }
