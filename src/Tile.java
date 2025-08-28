@@ -21,7 +21,6 @@ public class Tile {
     private String face = null;
     private Color color = null;
     private String number = null;
-    public boolean removed = false;
 
     public void setColor(int i) {
         this.color = COLORS[i];
@@ -45,26 +44,5 @@ public class Tile {
 
     public String getFace() {
         return face;
-    }
-
-    public void blankTile() {
-        this.color = Color.WHITE;
-        if (this.number == null && this.face == null) {
-            removed = true;
-        }
-    }
-
-    public void removeNumber() {
-        this.number = null;
-        if (this.color == null && this.face == null) {
-            removed = true;
-        }
-    }
-
-    public void removeFace() {
-        this.face = null;
-        if (this.number == null && this.color == null) {
-            removed = true;
-        }
     }
 }
