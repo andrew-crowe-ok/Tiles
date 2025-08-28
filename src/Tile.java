@@ -3,20 +3,22 @@ import javafx.scene.paint.Color;
 // Three categories of elements that can appear on a tile
 // Ten elements per category
 public class Tile {
-    private final String[] SHAPES =
-            {"CIRCLE", "SQUARE", "TRIANGLE", "DIAMOND", "STAR",
-            "HEXAGON","OVAL","CROSS","LINE","ARROW"};
+    private final String[] FACES =
+            {"(O_O)", "(X_X)", "(>_<)", "(T_T)", "(^_^)",
+            "(*_*)","(?_?)","(=_=)","(Q.Q)","(+_+)"};
 
     private final Color[] COLORS =
             {Color.FUCHSIA, Color.SKYBLUE, Color.YELLOW, Color.LIME,
                 Color.OLIVE,Color.LIGHTSALMON, Color.RED, Color.ORANGE,
-                Color.SILVER, Color.PINK};
+                Color.SLATEGRAY, Color.PINK};
 
     private final String[] NUMBERS =
-            {"ZERO","ONE","TWO","THREE","FOUR","FIVE","SIX",
-            "SEVEN","EIGHT","NINE"};
+            {"[̲̅$̲̅(̲̅ 1 ̲̅)̲̅$̲̅] ","[̲̅$̲̅(̲̅ 5 ̲̅)̲̅$̲̅] ","[̲̅$̲̅(̲̅ 10 ̲̅)̲̅$̲̅] ",
+                "[̲̅$̲̅(̲̅ 20 ̲̅)̲̅$̲̅] ","[̲̅$̲̅(̲̅ 50 ̲̅)̲̅$̲̅] ","[̲̅$̲̅(̲̅ 100 ̲̅)̲̅$̲̅] ",
+                "[̲̅$̲̅(̲̅ 250 ̲̅)̲̅$̲̅] ","[̲̅$̲̅(̲̅ 500 ̲̅)̲̅$̲̅] ","[̲̅$̲̅(̲̅ 750 ̲̅)̲̅$̲̅] ",
+                "[̲̅$̲̅(̲̅ 1500 ̲̅)̲̅$̲̅] "};
 
-    private String shape = null;
+    private String face = null;
     private Color color = null;
     private String number = null;
     public boolean removed = false;
@@ -29,8 +31,8 @@ public class Tile {
         this.number = NUMBERS[i];
     }
 
-    public void setShape(int i) {
-        this.shape = SHAPES[i];
+    public void setFace(int i) {
+        this.face = FACES[i];
     }
 
     public Color getColor() {
@@ -41,26 +43,26 @@ public class Tile {
         return number;
     }
 
-    public String getShape() {
-        return shape;
+    public String getFace() {
+        return face;
     }
 
     public void blankTile() {
         this.color = Color.WHITE;
-        if (this.number == null && this.shape == null) {
+        if (this.number == null && this.face == null) {
             removed = true;
         }
     }
 
     public void removeNumber() {
         this.number = null;
-        if (this.color == null && this.shape == null) {
+        if (this.color == null && this.face == null) {
             removed = true;
         }
     }
 
-    public void removeShape() {
-        this.shape = null;
+    public void removeFace() {
+        this.face = null;
         if (this.number == null && this.color == null) {
             removed = true;
         }

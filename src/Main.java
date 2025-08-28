@@ -14,5 +14,6 @@ public class Main{
         Board testBoard = new Board();
         testBoard.generateGameBoard();
         testBoard.printBoard();
+        System.out.print(testBoard.getBoard().length);
     }
 }
