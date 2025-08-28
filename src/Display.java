@@ -111,6 +111,7 @@ public class Display extends Application {
         infoTile.setMaxWidth(100);
         gp.add(infoTile, 4, 2);
 
+        primaryStage.setTitle("Tiles by Andrew Crowe");
         primaryStage.setScene(new Scene(gp));
         primaryStage.show();
     }
