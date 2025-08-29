@@ -1,6 +1,6 @@
 This game is a clone of the New York Times Tiles game.
 
-Display.java is program starting point. 
+Tiles.Display.java is program starting point. 
 
 The player selects any two tiles with one or more matching elements. 
 

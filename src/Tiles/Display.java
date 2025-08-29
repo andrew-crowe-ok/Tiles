@@ -1,3 +1,12 @@
+/**
+ * Andrew Crowe
+ * 8/28/2025
+ * Creates and maintains GUI.
+ * Program entry point.
+ */
+
+package tiles;
+
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -13,9 +22,6 @@ import javafx.stage.Stage;
 import java.util.ArrayList;
 import java.util.Objects;
 
-/**
- * Main program entry point
- */
 public class Display extends Application {
 
     Board boardGetter = new Board();
@@ -40,11 +46,11 @@ public class Display extends Application {
     private boolean gameOver = false;
     Label infoLabel = new Label();
     String s = "Longest streak: " + longestStreak +
-            "\nCurrent streak: " + streak;
+                "\nCurrent streak: " + streak;
 
     /**
-     * Launches GUI
-     * @param args
+     * Starts program
+     * @param args args
      */
     public static void main(String[] args) {
         launch(args);
@@ -77,6 +83,7 @@ public class Display extends Application {
 
         boardGetter.generateGameBoard();
 
+        // For loops construct the grid for Tile placement
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
                 String n = (row + 1) + "," + (col + 1);
@@ -109,7 +116,7 @@ public class Display extends Application {
                 stackPanes[row][col].setBorder(border);
 
                 stackPanes[row][col].setOnMouseClicked(
-                        event -> readTile(rectangle, face, number));
+                event -> readTile(rectangle, face, number));
 
                 gp.add(stackPanes[row][col], col, row);
             }
@@ -131,8 +138,11 @@ public class Display extends Application {
     }
 
     /**
-     * Called by getOnMouseClick event
-     * nested in for loopin start method
+     * Called by getOnMouseClick event that is
+     * in the nested for loop in start method.
+     * Reads the selected tile and determines if
+     * it is a valid selection that should be compared
+     * to the previous selection.
      * @param rectangle contains fill color of clicked tile
      * @param face contains text emoticon of clicked tile
      * @param number contains text number of clicked tile
@@ -162,10 +172,10 @@ public class Display extends Application {
     }
 
     /**
-     *
-     * @param rectArr
-     * @param numArr
-     * @param faceArr
+     * Checks tiles for matches.
+     * @param rectArr contains array of 0-2 Rectangles
+     * @param faceArr contains array of 0-2 text emoticon Labels
+     * @param numArr contains array of 0-2 text number Labels
      */
     private void compareTiles(ArrayList<Rectangle> rectArr,
                   ArrayList<Label> numArr, ArrayList<Label> faceArr) {
@@ -245,11 +255,11 @@ public class Display extends Application {
     }
 
     /**
-     *
-     * @param rectangle
-     * @param face
-     * @param number
-     * @return
+     * Checks parameters for null values
+     * @param rectangle contains Rectangle with fill color of clicked tile
+     * @param face contains Label text emoticon of clicked tile
+     * @param number contains Label text number of clicked tile
+     * @return true only if all parameters are null
      */
     private boolean nullCheck(Rectangle rectangle, Label face, Label number) {
         return rectangle.getId() == null &&
@@ -257,28 +267,14 @@ public class Display extends Application {
     }
 
     /**
-     *
-     * @param rectangle
-     * @param face
-     * @param number
-     * @return
+     * Checks parameters for null values
+     * @param rectangle contains String fill color of clicked tile
+     * @param face contains String text emoticon of clicked tile
+     * @param number contains String text number of clicked tile
+     * @return true only if all tile elements are null
      */
     private boolean nullCheck(String rectangle, String face, String number) {
         return rectangle == null && face == null && number == null;
-    }
-
-    // Debug purposes
-    private void recArrToString(ArrayList<Rectangle> arrayList) {
-        for (Rectangle rectangle : arrayList) {
-            System.out.print(rectangle.getId() + " ");
-        }
-    }
-
-    // Debug purposes
-    private void labelArrToString(ArrayList<Label> arrayList) {
-        for (Label label : arrayList) {
-            System.out.print(label.getText() + " ");
-        }
     }
 
     /**
@@ -304,9 +300,10 @@ public class Display extends Application {
     }
 
     /**
-     * After # of clicks reaches # of tiles on board,
-     * this method is called after every click to check
-     * if the game is over.
+     * After clickCount reaches # of tiles on board,
+     * this method is called after every click to iterate
+     * through all tile elements. Once all elements are
+     * null, the game is over.
      */
     private void gameStatus() {
         int emptyTiles = 0;
@@ -324,6 +321,26 @@ public class Display extends Application {
             s = "GAME OVER\n" + "Longest streak: " + longestStreak;
             infoLabel.setText(s);
             gameOver = true;
+        }
+    }
+
+    /**
+     * Prints contents of Rectangle arrays for debug.
+     * @param arrayList contains Rectangles.
+     */
+    private void recArrToString(ArrayList<Rectangle> arrayList) {
+        for (Rectangle rectangle : arrayList) {
+            System.out.print(rectangle.getId() + " ");
+        }
+    }
+
+    /**
+     * Prints contents of Label arrays for debug.
+     * @param arrayList contains Labels
+     */
+    private void labelArrToString(ArrayList<Label> arrayList) {
+        for (Label label : arrayList) {
+            System.out.print(label.getText() + " ");
         }
     }
 }
