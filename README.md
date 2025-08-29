@@ -8,9 +8,7 @@ Display.java is program starting point.
 
 The player selects any two tiles with one or more matching elements.
 
-Each tile contains three elements: a color, an emoticon face,
-
-and a number.
+Each tile contains three elements: a color, an emoticon face, and a number.
 
 
 
